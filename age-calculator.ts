@@ -7,11 +7,10 @@ export function createAgeCalculator() {
     }
 }
 
-function hasNotHadBirthday(birthDate: Date, targetDate: Date) {
-    return birthDate.getMonth() > targetDate.getMonth() ||
-        birthDate.getMonth() === targetDate.getMonth() && birthDate.getDate() >= targetDate.getDate()
-}
+
 
 function hasHadBirthday(birthDate: Date, targetDate: Date){
-    return !hasNotHadBirthday(birthDate,targetDate)
+    return birthDate.getMonth() < targetDate.getMonth() ||
+        birthDate.getMonth() === targetDate.getMonth() && birthDate.getDate() < targetDate.getDate()
 }
+
