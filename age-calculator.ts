@@ -11,6 +11,6 @@ export function createAgeCalculator() {
 
 function hasHadBirthday(birthDate: Date, targetDate: Date){
     return birthDate.getMonth() < targetDate.getMonth() ||
-        birthDate.getMonth() === targetDate.getMonth() && birthDate.getDate() < targetDate.getDate()
+        birthDate.getMonth() === targetDate.getMonth() && birthDate.getDate() <= targetDate.getDate()
 }
 

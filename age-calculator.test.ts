@@ -1,6 +1,20 @@
 import { createAgeCalculator } from "./age-calculator";
 describe('age-calculator', ()=>{
     describe('already had birthday this year', ()=>{
+        describe('it is your birthday', ()=>{
+        test.each([
+            {birthDate: "1979/02/15", targetDate: "2000/02/15", expected: 21},
+            {birthDate: "1950/01/31", targetDate: "2001/01/31", expected: 51},
+            {birthDate: "2015/03/10", targetDate: "2022/03/10", expected: 7},
+        ])(' birthdate:$birthDate, targetdate:$targetDate, expected:$expected', ({birthDate, targetDate, expected})=>{
+            //Arrange
+            const sut = createAgeCalculator();
+            //Act
+            const actual = sut(new Date(birthDate), new Date(targetDate))
+            //Assert
+            expect(actual).toBe(expected)
+        })
+        })
         test.each([
             {birthDate: "1979/02/15", targetDate: "2000/03/21", expected: 21},
             {birthDate: "1950/01/31", targetDate: "2001/03/21", expected: 51},
